@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Montserrat:wght@400;500&display=swap');
+
+:root {
+    --primary-color: #2c5e4c; /* Deep Green */
+    --background-color: #fdfaf6; /* Off-white / Beige */
+    --surface-color: #ffffff; /* White */
+    --text-color: #3c3c3c; /* Dark Gray */
+    --text-muted-color: #6c757d; /* Muted Gray */
+    --border-color: #e9e2d9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+header {
+    background-color: rgba(253, 250, 246, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Lora', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+section {
+    padding: 6rem 0;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Lora', serif;
+    font-size: 2.8rem;
+    margin-bottom: 3rem;
+    font-weight: 700;
+}
+
+/* Home Section - Updated Layout */
+#home {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.home-content {
+    display: flex;
+    flex-direction: column; /* Mengubah susunan menjadi menurun */
+    align-items: center;   /* Membuat semua item menjadi di tengah */
+    gap: 2rem;             /* Memberi jarak antara foto dan teks */
+    text-align: center;
+    width: 100%;
+}
+
+.home-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 7px solid var(--surface-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.home-text h1 {
+    font-family: 'Lora', serif;
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.home-text .subtitle {
+    font-size: 1rem;
+    color: var(--text-muted-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.contact-info a {
+    color: var(--primary-color);
+    text-decoration: none;
+    margin: 0 1rem;
+    font-weight: 500;
+}
+
+/* About Section */
+#about {
+    background-color: var(--surface-color);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.about-text {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+/* Card Styling for Experience, Skills, Education */
+.card {
+    background: var(--surface-color);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+}
+
+.card h3 {
+    font-family: 'Lora', serif;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.card .date {
+    color: var(--text-muted-color);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.card ul {
+    list-style-position: inside;
+    padding-left: 0;
+}
+
+.experience-grid,
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 3rem 0;
+}
+
+/* Tampilan Responsif untuk HP */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .home-image {
+        width: 150px;
+        height: 150px;
+    }
+
+    .home-content h1 {
+        font-size: 2.2rem;
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .experience-grid,
+    .skills-container,
+    .education-grid {
+        grid-template-columns: 1fr; /* Semua grid menjadi satu kolom */
+    }
+}
